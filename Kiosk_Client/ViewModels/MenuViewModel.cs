@@ -6,6 +6,7 @@ namespace Kiosk_Client.ViewModels;
 public partial class MenuViewModel : ObservableObject
 {
     private readonly MainViewModel _main;
+    public string OrderTypeText => _main.IsTakeout ? "포장" : "매장 식사";
 
     // 생성 함수
     public MenuViewModel(MainViewModel main)
