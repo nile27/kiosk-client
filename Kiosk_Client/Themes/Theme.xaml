@@ -2,6 +2,7 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <FontFamily x:Key="AppFont">Malgun Gothic</FontFamily>
+    <BooleanToVisibilityConverter x:Key="BoolToVis"/>
 
     <SolidColorBrush x:Key="PrimaryBrush" Color="#1F6F54"/>
     <SolidColorBrush x:Key="BgBrush" Color="#F6F3EE"/>

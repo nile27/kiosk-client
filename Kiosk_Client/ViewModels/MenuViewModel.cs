@@ -1,5 +1,7 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
+﻿using System.Collections.ObjectModel;
+using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Kiosk_Client.Models;
 using Kiosk_Client.Services;
 
 namespace Kiosk_Client.ViewModels;
@@ -8,11 +10,13 @@ public partial class MenuViewModel : ObservableObject
 {
     private readonly MainViewModel _main;
     private readonly IMenuService _menuService;
+    private List<MenuDto> _allMenus = new();
 
     public string OrderTypeText => _main.IsTakeout ? "포장" : "매장 식사";
 
-    [ObservableProperty]
-    private string loadText = "불러오는 중...";
+    public ObservableCollection<CategoryItemViewModel> Categories { get; } = new();
+
+    public ObservableCollection<MenuDto> Menus { get; } = new();
 
     // 생성 함수 (만들어지면 메뉴 불러오기 시작)
     public MenuViewModel(MainViewModel main, IMenuService menuService)
@@ -26,8 +30,33 @@ public partial class MenuViewModel : ObservableObject
     private async Task LoadAsync()
     {
         var categories = await _menuService.GetCategoriesAsync();
-        var menus = await _menuService.GetMenusAsync();
-        LoadText = $"카테고리 {categories.Count}개, 메뉴 {menus.Count}개";
+        _allMenus = (await _menuService.GetMenusAsync()).ToList();
+
+        foreach (var category in categories)
+        {
+            Categories.Add(new CategoryItemViewModel(category));
+        }
+
+        if (Categories.Count > 0)
+        {
+            SelectCategory(Categories[0]);
+        }
+    }
+
+    // 카테고리 선택 함수 (선택 표시 후 해당 메뉴만 보여줌)
+    [RelayCommand]
+    private void SelectCategory(CategoryItemViewModel category)
+    {
+        foreach (var c in Categories)
+        {
+            c.IsSelected = c == category;
+        }
+
+        Menus.Clear();
+        foreach (var menu in _allMenus.Where(m => m.CategoryId == category.Category.Id))
+        {
+            Menus.Add(menu);
+        }
     }
 
     // 처음 화면으로 돌아가기 함수

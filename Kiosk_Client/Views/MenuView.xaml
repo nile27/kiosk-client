@@ -8,13 +8,74 @@
              d:DesignHeight="450" d:DesignWidth="800">
 
     <Grid Background="{StaticResource BgBrush}">
-        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
-            <TextBlock Text="메뉴 화면" Style="{StaticResource TitleText}" HorizontalAlignment="Center"/>
-            <TextBlock Text="{Binding OrderTypeText}" FontSize="40" Foreground="{StaticResource MutedBrush}" HorizontalAlignment="Center" Margin="0,20,0,0"/>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
 
-            <TextBlock Text="{Binding LoadText}" FontSize="36" HorizontalAlignment="Center" Margin="0,20,0,0"/>
-            <Button Content="처음으로" Style="{StaticResource PrimaryButton}" Command="{Binding GoBackCommand}" Width="400" Margin="0,60,0,0"/>
-        </StackPanel>
+        <Grid Grid.Row="0" Background="{StaticResource PrimaryBrush}" Height="160">
+            <TextBlock Text="메뉴 선택" FontSize="56" FontWeight="Bold" Foreground="White" VerticalAlignment="Center" Margin="48,0,0,0"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,40,0">
+                <TextBlock Text="{Binding OrderTypeText}" FontSize="36" Foreground="White" VerticalAlignment="Center" Margin="0,0,24,0"/>
+                <Button Content="처음으로" Style="{StaticResource SecondaryButton}" Command="{Binding GoBackCommand}" Height="96" Width="220"/>
+            </StackPanel>
+        </Grid>
+
+        <ItemsControl Grid.Row="1" ItemsSource="{Binding Categories}" Margin="32,24,32,8">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <UniformGrid Rows="1"/>
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <Button Content="{Binding Category.Name}" Height="100" Margin="8"
+                            Command="{Binding DataContext.SelectCategoryCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                            CommandParameter="{Binding}">
+                        <Button.Style>
+                            <Style TargetType="Button" BasedOn="{StaticResource SecondaryButton}">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                                        <Setter Property="Background" Value="{StaticResource PrimaryBrush}"/>
+                                        <Setter Property="Foreground" Value="White"/>
+                                        <Setter Property="BorderBrush" Value="{StaticResource PrimaryBrush}"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+                    </Button>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+
+        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" Margin="32,8,32,32">
+            <ItemsControl ItemsSource="{Binding Menus}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <UniformGrid Columns="3"/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Background="White" CornerRadius="24" Margin="12" Height="300"
+                                BorderBrush="{StaticResource LineBrush}" BorderThickness="2">
+                            <Grid>
+                                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                                    <TextBlock Text="{Binding Name}" FontSize="36" FontWeight="Bold" HorizontalAlignment="Center"/>
+                                    <TextBlock Text="{Binding Price, StringFormat={}{0:N0}원}" FontSize="32" Foreground="{StaticResource MutedBrush}" HorizontalAlignment="Center" Margin="0,12,0,0"/>
+                                </StackPanel>
+                                <Border Background="#99000000" CornerRadius="22"
+                                        Visibility="{Binding IsSoldOut, Converter={StaticResource BoolToVis}}">
+                                    <TextBlock Text="품절" FontSize="48" FontWeight="Bold" Foreground="White"
+                                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
     </Grid>
 
 </UserControl>
