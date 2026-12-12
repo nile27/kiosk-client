@@ -6,10 +6,10 @@
              xmlns:local="clr-namespace:Kiosk_Client.Views"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800">
-    <Grid Background="#1F6F54">
+    <Grid Background="{StaticResource PrimaryBrush}">
         <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
-            <TextBlock Text="시작 화면" FontSize="40" Foreground="White" HorizontalAlignment="Center"/>
-            <Button Content="주문하기" Command="{Binding StartOrderCommand}" Width="200" Height="60" Margin="0,30,0,0"/>
+            <TextBlock Text="시작 화면" Style="{StaticResource TitleText}" Foreground="White" HorizontalAlignment="Center"/>
+            <Button Content="주문하기" Style="{StaticResource SecondaryButton}" Command="{Binding StartOrderCommand}" Width="240" Margin="0,30,0,0"/>
         </StackPanel>
     </Grid>
 </UserControl>

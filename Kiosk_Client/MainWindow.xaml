@@ -5,6 +5,9 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Kiosk_Client"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+        Title="MainWindow" Height="450" Width="800"
+         FontFamily="{StaticResource AppFont}"
+        Background="{StaticResource BgBrush}"
+        >
     <ContentControl Content="{Binding CurrentView}"/>
 </Window>

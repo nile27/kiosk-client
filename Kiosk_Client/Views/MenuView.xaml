@@ -6,12 +6,12 @@
              xmlns:local="clr-namespace:Kiosk_Client.Views"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800">
-  
-    <Grid Background="White">
+
+    <Grid Background="{StaticResource BgBrush}">
         <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
-            <TextBlock Text="메뉴 화면" FontSize="40" HorizontalAlignment="Center"/>
-            <Button Content="처음으로" Command="{Binding GoBackCommand}" Width="200" Height="60" Margin="0,30,0,0"/>
+            <TextBlock Text="메뉴 화면" Style="{StaticResource TitleText}" HorizontalAlignment="Center"/>
+            <Button Content="처음으로" Style="{StaticResource PrimaryButton}" Command="{Binding GoBackCommand}" Width="240" Margin="0,30,0,0"/>
         </StackPanel>
     </Grid>
-    
+
 </UserControl>
