@@ -6,7 +6,9 @@
         xmlns:local="clr-namespace:Kiosk_Client"
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800">
-    <Grid>
-
-    </Grid>
+    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+        <TextBlock Text="{Binding Title}" FontSize="32" HorizontalAlignment="Center"/>
+        <TextBlock Text="{Binding ClickCount}" FontSize="48" HorizontalAlignment="Center" Margin="0,20"/>
+        <Button Content="누르기" Command="{Binding IncreaseCountCommand}" Width="160" Height="50"/>
+    </StackPanel>
 </Window>
