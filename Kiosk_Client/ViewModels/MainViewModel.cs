@@ -1,9 +1,13 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
+﻿using Kiosk_Client.Services;
+using CommunityToolkit.Mvvm.ComponentModel;
 
 namespace Kiosk_Client.ViewModels;
 
 public partial class MainViewModel : ObservableObject
 {
+
+    private readonly IMenuService _menuService = new MenuService();
+
     [ObservableProperty]
     private object? currentView;
 
@@ -33,6 +37,6 @@ public partial class MainViewModel : ObservableObject
     // 메뉴 화면 이동 함수
     public void GoToMenu()
     {
-        CurrentView = new MenuViewModel(this);
+        CurrentView = new MenuViewModel(this, _menuService);
     }
 }
