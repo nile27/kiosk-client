@@ -1,18 +1,17 @@
-﻿using Kiosk_Client.Services;
+﻿
 using CommunityToolkit.Mvvm.ComponentModel;
+using Kiosk_Client.Services;
 
 namespace Kiosk_Client.ViewModels;
 
 public partial class MainViewModel : ObservableObject
 {
-
     private readonly IMenuService _menuService = new MenuService();
+
+    public OrderSession Session { get; } = new();
 
     [ObservableProperty]
     private object? currentView;
-
-    [ObservableProperty]
-    private bool isTakeout;
 
     // 생성 함수 (첫 화면은 시작 화면)
     public MainViewModel()
@@ -23,14 +22,14 @@ public partial class MainViewModel : ObservableObject
     // 시작 화면 이동 함수 (주문 정보 초기화)
     public void GoToStart()
     {
-        IsTakeout = false;
+        Session.Reset();
         CurrentView = new StartViewModel(this);
     }
 
     // 주문 시작 함수 (매장/포장 저장 후 메뉴로)
     public void StartOrder(bool takeout)
     {
-        IsTakeout = takeout;
+        Session.IsTakeout = takeout;
         GoToMenu();
     }
 

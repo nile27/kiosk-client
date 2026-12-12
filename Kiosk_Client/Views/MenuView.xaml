@@ -12,12 +12,13 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
         <Grid Grid.Row="0" Background="{StaticResource PrimaryBrush}" Height="160">
             <TextBlock Text="메뉴 선택" FontSize="56" FontWeight="Bold" Foreground="White" VerticalAlignment="Center" Margin="48,0,0,0"/>
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,40,0">
-                <TextBlock Text="{Binding OrderTypeText}" FontSize="36" Foreground="White" VerticalAlignment="Center" Margin="0,0,24,0"/>
+                <TextBlock Text="{Binding Session.OrderTypeText}" FontSize="36" Foreground="White" VerticalAlignment="Center" Margin="0,0,24,0"/>
                 <Button Content="처음으로" Style="{StaticResource SecondaryButton}" Command="{Binding GoBackCommand}" Height="96" Width="220"/>
             </StackPanel>
         </Grid>
@@ -49,7 +50,7 @@
             </ItemsControl.ItemTemplate>
         </ItemsControl>
 
-        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" Margin="32,8,32,32">
+        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" Margin="32,8,32,16">
             <ItemsControl ItemsSource="{Binding Menus}">
                 <ItemsControl.ItemsPanel>
                     <ItemsPanelTemplate>
@@ -58,24 +59,78 @@
                 </ItemsControl.ItemsPanel>
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
-                        <Border Background="White" CornerRadius="24" Margin="12" Height="300"
-                                BorderBrush="{StaticResource LineBrush}" BorderThickness="2">
-                            <Grid>
-                                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
-                                    <TextBlock Text="{Binding Name}" FontSize="36" FontWeight="Bold" HorizontalAlignment="Center"/>
-                                    <TextBlock Text="{Binding Price, StringFormat={}{0:N0}원}" FontSize="32" Foreground="{StaticResource MutedBrush}" HorizontalAlignment="Center" Margin="0,12,0,0"/>
-                                </StackPanel>
-                                <Border Background="#99000000" CornerRadius="22"
-                                        Visibility="{Binding IsSoldOut, Converter={StaticResource BoolToVis}}">
-                                    <TextBlock Text="품절" FontSize="48" FontWeight="Bold" Foreground="White"
-                                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                                </Border>
-                            </Grid>
-                        </Border>
+                        <Button Style="{StaticResource CardButton}" Margin="12"
+                                Command="{Binding DataContext.AddToCartCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                CommandParameter="{Binding}">
+                            <Border Background="White" CornerRadius="24" Height="260"
+                                    BorderBrush="{StaticResource LineBrush}" BorderThickness="2">
+                                <Grid>
+                                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                                        <TextBlock Text="{Binding Name}" FontSize="36" FontWeight="Bold" HorizontalAlignment="Center"/>
+                                        <TextBlock Text="{Binding Price, StringFormat={}{0:N0}원}" FontSize="32" Foreground="{StaticResource MutedBrush}" HorizontalAlignment="Center" Margin="0,12,0,0"/>
+                                    </StackPanel>
+                                    <Border Background="#99000000" CornerRadius="22"
+                                            Visibility="{Binding IsSoldOut, Converter={StaticResource BoolToVis}}">
+                                        <TextBlock Text="품절" FontSize="48" FontWeight="Bold" Foreground="White"
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                </Grid>
+                            </Border>
+                        </Button>
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
         </ScrollViewer>
+
+        <Border Grid.Row="3" Background="White" BorderBrush="{StaticResource LineBrush}" BorderThickness="0,2,0,0"
+                Padding="40,24" Height="560">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <DockPanel Grid.Row="0">
+                    <Button DockPanel.Dock="Right" Content="전체 삭제" Style="{StaticResource SecondaryButton}"
+                            Height="72" FontSize="28" Command="{Binding ClearCartCommand}"/>
+                    <TextBlock Text="{Binding Session.TotalCount, StringFormat='장바구니 {0}개'}" FontSize="40" FontWeight="Bold" VerticalAlignment="Center"/>
+                </DockPanel>
+
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Margin="0,16">
+                    <ItemsControl ItemsSource="{Binding Session.Cart}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Margin="0,8">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="100"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="220"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="{Binding Menu.Name}" FontSize="36" VerticalAlignment="Center"/>
+                                    <Button Grid.Column="1" Content="−" Style="{StaticResource SecondaryButton}"
+                                            Width="80" Height="80" Padding="0" Command="{Binding DecreaseCommand}"/>
+                                    <TextBlock Grid.Column="2" Text="{Binding Quantity}" FontSize="36"
+                                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    <Button Grid.Column="3" Content="+" Style="{StaticResource SecondaryButton}"
+                                            Width="80" Height="80" Padding="0" Command="{Binding IncreaseCommand}"/>
+                                    <TextBlock Grid.Column="4" Text="{Binding LineTotal, StringFormat={}{0:N0}원}" FontSize="36"
+                                               HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+
+                <DockPanel Grid.Row="2">
+                    <TextBlock DockPanel.Dock="Right" Text="{Binding Session.TotalPrice, StringFormat={}{0:N0}원}"
+                               FontSize="48" FontWeight="Bold" Foreground="{StaticResource PrimaryBrush}"/>
+                    <TextBlock Text="합계" FontSize="40" VerticalAlignment="Center"/>
+                </DockPanel>
+            </Grid>
+        </Border>
     </Grid>
 
 </UserControl>

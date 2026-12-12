@@ -12,7 +12,7 @@ public partial class MenuViewModel : ObservableObject
     private readonly IMenuService _menuService;
     private List<MenuDto> _allMenus = new();
 
-    public string OrderTypeText => _main.IsTakeout ? "포장" : "매장 식사";
+    public OrderSession Session => _main.Session;
 
     public ObservableCollection<CategoryItemViewModel> Categories { get; } = new();
 
@@ -57,6 +57,25 @@ public partial class MenuViewModel : ObservableObject
         {
             Menus.Add(menu);
         }
+    }
+
+    // 장바구니 담기 함수 (품절이면 무시)
+    [RelayCommand]
+    private void AddToCart(MenuDto menu)
+    {
+        if (menu.IsSoldOut)
+        {
+            return;
+        }
+
+        Session.Add(menu);
+    }
+
+    // 장바구니 비우기 함수
+    [RelayCommand]
+    private void ClearCart()
+    {
+        Session.ClearCart();
     }
 
     // 처음 화면으로 돌아가기 함수
