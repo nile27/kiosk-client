@@ -1,4 +1,4 @@
-﻿
+﻿using System.Windows.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using Kiosk_Client.Services;
 
@@ -10,14 +10,32 @@ public partial class MainViewModel : ObservableObject
 
     private int _nextOrderNo = 101;
 
+    private const int IdleSeconds = 60;
+
+    private readonly DispatcherTimer _idleTimer;
+    private readonly DispatcherTimer _toastTimer;
+
     public OrderSession Session { get; } = new();
 
     [ObservableProperty]
     private object? currentView;
 
-    // 생성 함수 (첫 화면은 시작 화면)
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasToast))]
+    private string toastMessage = "";
+
+    public bool HasToast => ToastMessage.Length > 0;
+
+    // 생성 함수 (타이머 준비 후 시작 화면으로)
     public MainViewModel()
     {
+        _idleTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(IdleSeconds) };
+        _idleTimer.Tick += OnIdle;
+        _idleTimer.Start();
+
+        _toastTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(2) };
+        _toastTimer.Tick += OnToastTimeout;
+
         GoToStart();
     }
 
@@ -52,5 +70,37 @@ public partial class MainViewModel : ObservableObject
     {
         var orderNo = _nextOrderNo++;
         CurrentView = new DoneViewModel(this, orderNo, Session);
+    }
+
+    // 입력 시 무입력 타이머 다시 시작 함수
+    public void ResetIdle()
+    {
+        _idleTimer.Stop();
+        _idleTimer.Start();
+    }
+
+    // 무입력 시간 초과 함수 (메뉴·진동벨 화면이면 처음으로)
+    private void OnIdle(object? sender, EventArgs e)
+    {
+        if (CurrentView is MenuViewModel || CurrentView is BellViewModel)
+        {
+            GoToStart();
+            ShowToast("시간이 지나 처음 화면으로 돌아왔어요");
+        }
+    }
+
+    // 안내 메시지 표시 함수 (2초 뒤 사라짐)
+    public void ShowToast(string message)
+    {
+        ToastMessage = message;
+        _toastTimer.Stop();
+        _toastTimer.Start();
+    }
+
+    // 안내 메시지 숨기기 함수
+    private void OnToastTimeout(object? sender, EventArgs e)
+    {
+        _toastTimer.Stop();
+        ToastMessage = "";
     }
 }

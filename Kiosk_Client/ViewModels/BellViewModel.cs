@@ -23,6 +23,7 @@ public partial class BellViewModel : ObservableObject
     {
         if (Session.BellNo.Length >= MaxLength)
         {
+            _main.ShowToast("번호는 3자리까지 입력할 수 있어요");
             return;
         }
 

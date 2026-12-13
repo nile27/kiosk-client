@@ -65,6 +65,7 @@ public partial class MenuViewModel : ObservableObject
     {
         if (menu.IsSoldOut)
         {
+            _main.ShowToast("품절된 메뉴예요");
             return;
         }
 

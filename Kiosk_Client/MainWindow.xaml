@@ -4,10 +4,17 @@
         Title="키오스크" Width="540" Height="960"
         WindowStartupLocation="CenterScreen"
         FontFamily="{StaticResource AppFont}"
-        Background="{StaticResource BgBrush}">
+        Background="{StaticResource BgBrush}"
+        PreviewMouseDown="OnAnyInput">
     <Viewbox Stretch="Uniform">
         <Grid Width="1080" Height="1920">
             <ContentControl Content="{Binding CurrentView}"/>
+            <Border VerticalAlignment="Bottom" HorizontalAlignment="Center" Margin="0,0,0,700"
+                    Background="#E61F2A24" CornerRadius="40" Padding="56,28"
+                    IsHitTestVisible="False"
+                    Visibility="{Binding HasToast, Converter={StaticResource BoolToVis}}">
+                <TextBlock Text="{Binding ToastMessage}" FontSize="40" Foreground="White"/>
+            </Border>
         </Grid>
     </Viewbox>
 </Window>
