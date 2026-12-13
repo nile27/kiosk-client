@@ -1,4 +1,5 @@
 ﻿using System.Collections.ObjectModel;
+using System.Net.Http;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Kiosk_Client.Models;
@@ -26,11 +27,21 @@ public partial class MenuViewModel : ObservableObject
         _ = LoadAsync();
     }
 
-    // 메뉴 데이터 불러오기 함수
+    // 메뉴 데이터 불러오기 함수 (실패 시 처음 화면으로)
     private async Task LoadAsync()
     {
-        var categories = await _menuService.GetCategoriesAsync();
-        _allMenus = (await _menuService.GetMenusAsync()).ToList();
+        IReadOnlyList<CategoryDto> categories;
+        try
+        {
+            categories = await _menuService.GetCategoriesAsync();
+            _allMenus = (await _menuService.GetMenusAsync()).ToList();
+        }
+        catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException)
+        {
+            _main.GoToStart();
+            _main.ShowToast("메뉴를 불러오지 못했어요. 잠시 후 다시 시도해 주세요");
+            return;
+        }
 
         foreach (var category in categories)
         {

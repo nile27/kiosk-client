@@ -1,4 +1,5 @@
-﻿using System.Windows.Threading;
+﻿using System.Net.Http;
+using System.Windows.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using Kiosk_Client.Services;
 
@@ -6,7 +7,10 @@ namespace Kiosk_Client.ViewModels;
 
 public partial class MainViewModel : ObservableObject
 {
-    private readonly IMenuService _menuService = new MenuService();
+    private const string ServerUrl = "http://localhost:5000/";
+
+    private readonly IMenuService _menuService = new ApiMenuService(
+        new HttpClient { BaseAddress = new Uri(ServerUrl), Timeout = TimeSpan.FromSeconds(5) });
 
     private int _nextOrderNo = 101;
 
