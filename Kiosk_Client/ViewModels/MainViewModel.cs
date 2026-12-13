@@ -8,6 +8,8 @@ public partial class MainViewModel : ObservableObject
 {
     private readonly IMenuService _menuService = new MenuService();
 
+    private int _nextOrderNo = 101;
+
     public OrderSession Session { get; } = new();
 
     [ObservableProperty]
@@ -45,9 +47,10 @@ public partial class MainViewModel : ObservableObject
         CurrentView = new BellViewModel(this);
     }
 
-    // 주문 완료 함수 (임시: 처음 화면으로. Step 10에서 완료 화면으로 바꿈)
+    // 주문 완료 함수 (임시 주문번호 발급 후 완료 화면으로)
     public void CompleteOrder()
     {
-        GoToStart();
+        var orderNo = _nextOrderNo++;
+        CurrentView = new DoneViewModel(this, orderNo, Session);
     }
 }

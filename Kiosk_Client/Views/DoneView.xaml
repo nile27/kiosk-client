@@ -1,0 +1,39 @@
+﻿<UserControl x:Class="Kiosk_Client.Views.DoneView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Kiosk_Client.Views"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    <Grid Background="{StaticResource PrimaryBrush}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" VerticalAlignment="Center" HorizontalAlignment="Center">
+            <TextBlock Text="주문이 완료되었습니다" FontSize="72" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center"/>
+
+            <Border Background="White" CornerRadius="32" Padding="80,48" Margin="0,64,0,0">
+                <StackPanel>
+                    <TextBlock Text="주문번호" FontSize="40" Foreground="{StaticResource MutedBrush}" HorizontalAlignment="Center"/>
+                    <TextBlock Text="{Binding OrderNo}" FontSize="180" FontWeight="Bold" Foreground="{StaticResource PrimaryBrush}" HorizontalAlignment="Center"/>
+                    <TextBlock Text="{Binding BellNo, StringFormat='진동벨 {0}번'}" FontSize="56" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,16,0,0"/>
+                    <TextBlock FontSize="36" Foreground="{StaticResource MutedBrush}" HorizontalAlignment="Center" Margin="0,24,0,0">
+                        <Run Text="{Binding OrderTypeText, Mode=OneWay}"/>
+                        <Run Text=" · "/>
+                        <Run Text="{Binding TotalPrice, Mode=OneWay, StringFormat='{}{0:N0}원'}"/>
+                    </TextBlock>
+                </StackPanel>
+            </Border>
+
+            <TextBlock Text="진동벨이 울리면 카운터에서 받아 가세요" FontSize="40" Foreground="White" HorizontalAlignment="Center" Margin="0,48,0,0"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" Margin="60,0,60,100">
+            <TextBlock Text="{Binding SecondsLeft, StringFormat='{}{0}초 후 처음 화면으로 돌아갑니다'}" FontSize="36" Foreground="White" Opacity="0.85" HorizontalAlignment="Center"/>
+            <Button Content="처음으로" Style="{StaticResource SecondaryButton}" Width="400" Margin="0,24,0,0" Command="{Binding GoHomeCommand}"/>
+        </StackPanel>
+    </Grid>
+</UserControl>
