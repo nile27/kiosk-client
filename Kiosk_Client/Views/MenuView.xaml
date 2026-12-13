@@ -125,8 +125,11 @@
                 </ScrollViewer>
 
                 <DockPanel Grid.Row="2">
+                    <Button DockPanel.Dock="Right" Content="주문하기" Style="{StaticResource PrimaryButton}"
+                            Width="320" Margin="32,0,0,0"
+                            IsEnabled="{Binding Session.HasItems}" Command="{Binding OrderCommand}"/>
                     <TextBlock DockPanel.Dock="Right" Text="{Binding Session.TotalPrice, StringFormat={}{0:N0}원}"
-                               FontSize="48" FontWeight="Bold" Foreground="{StaticResource PrimaryBrush}"/>
+                               FontSize="48" FontWeight="Bold" Foreground="{StaticResource PrimaryBrush}" VerticalAlignment="Center"/>
                     <TextBlock Text="합계" FontSize="40" VerticalAlignment="Center"/>
                 </DockPanel>
             </Grid>

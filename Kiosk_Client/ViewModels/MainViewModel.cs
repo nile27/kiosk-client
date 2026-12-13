@@ -38,4 +38,16 @@ public partial class MainViewModel : ObservableObject
     {
         CurrentView = new MenuViewModel(this, _menuService);
     }
+
+    // 진동벨 화면 이동 함수
+    public void GoToBell()
+    {
+        CurrentView = new BellViewModel(this);
+    }
+
+    // 주문 완료 함수 (임시: 처음 화면으로. Step 10에서 완료 화면으로 바꿈)
+    public void CompleteOrder()
+    {
+        GoToStart();
+    }
 }

@@ -78,6 +78,18 @@ public partial class MenuViewModel : ObservableObject
         Session.ClearCart();
     }
 
+    // 주문하기 함수 (진동벨 번호 화면으로)
+    [RelayCommand]
+    private void Order()
+    {
+        if (!Session.HasItems)
+        {
+            return;
+        }
+
+        _main.GoToBell();
+    }
+
     // 처음 화면으로 돌아가기 함수
     [RelayCommand]
     private void GoBack()

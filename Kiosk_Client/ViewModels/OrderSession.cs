@@ -14,6 +14,12 @@ public partial class OrderSession : ObservableObject
 
     public string OrderTypeText => IsTakeout ? "포장" : "매장 식사";
 
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasBellNo))]
+    private string bellNo = "";
+
+    public bool HasBellNo => BellNo.Length > 0;
+
     public int TotalCount => Cart.Sum(c => c.Quantity);
 
     public int TotalPrice => Cart.Sum(c => c.LineTotal);
@@ -55,6 +61,7 @@ public partial class OrderSession : ObservableObject
     {
         ClearCart();
         IsTakeout = false;
+        BellNo = "";
     }
 
     // 합계 변경 알림 함수
