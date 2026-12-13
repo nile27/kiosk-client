@@ -1,6 +1,7 @@
 ﻿using System.Net.Http;
 using System.Windows.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
+using Kiosk_Client.Models;
 using Kiosk_Client.Services;
 
 namespace Kiosk_Client.ViewModels;
@@ -9,10 +10,15 @@ public partial class MainViewModel : ObservableObject
 {
     private const string ServerUrl = "http://localhost:5000/";
 
-    private readonly IMenuService _menuService = new ApiMenuService(
-        new HttpClient { BaseAddress = new Uri(ServerUrl), Timeout = TimeSpan.FromSeconds(5) });
+    private static readonly HttpClient Http = new()
+    {
+        BaseAddress = new Uri(ServerUrl),
+        Timeout = TimeSpan.FromSeconds(5),
+    };
 
-    private int _nextOrderNo = 101;
+    private readonly IMenuService _menuService = new ApiMenuService(Http);
+
+    private readonly IOrderService _orderService = new ApiOrderService(Http);
 
     private const int IdleSeconds = 60;
 
@@ -66,14 +72,13 @@ public partial class MainViewModel : ObservableObject
     // 진동벨 화면 이동 함수
     public void GoToBell()
     {
-        CurrentView = new BellViewModel(this);
+        CurrentView = new BellViewModel(this, _orderService);
     }
 
-    // 주문 완료 함수 (임시 주문번호 발급 후 완료 화면으로)
-    public void CompleteOrder()
+    // 주문 완료 함수 (서버가 준 주문으로 완료 화면 표시)
+    public void CompleteOrder(OrderDto order)
     {
-        var orderNo = _nextOrderNo++;
-        CurrentView = new DoneViewModel(this, orderNo, Session);
+        CurrentView = new DoneViewModel(this, order);
     }
 
     // 입력 시 무입력 타이머 다시 시작 함수

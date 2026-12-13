@@ -1,6 +1,7 @@
 ﻿using System.Windows.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Kiosk_Client.Models;
 
 namespace Kiosk_Client.ViewModels;
 
@@ -22,14 +23,14 @@ public partial class DoneViewModel : ObservableObject
     [ObservableProperty]
     private int secondsLeft = ReturnSeconds;
 
-    // 생성 함수 (주문 정보 복사, 자동 복귀 타이머 시작)
-    public DoneViewModel(MainViewModel main, int orderNo, OrderSession session)
+    // 생성 함수 (서버 주문 정보 복사, 자동 복귀 타이머 시작)
+    public DoneViewModel(MainViewModel main, OrderDto order)
     {
         _main = main;
-        OrderNo = orderNo;
-        BellNo = session.BellNo;
-        OrderTypeText = session.OrderTypeText;
-        TotalPrice = session.TotalPrice;
+        OrderNo = order.OrderNo;
+        BellNo = order.BellNo;
+        OrderTypeText = order.IsTakeout ? "포장" : "매장 식사";
+        TotalPrice = order.TotalAmount;
 
         _timer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
         _timer.Tick += OnTick;
